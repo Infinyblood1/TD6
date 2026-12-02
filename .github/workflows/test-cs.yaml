@@ -1,0 +1,24 @@
+name: Qualite Code Action
+
+on:
+  push:
+    branches:
+      - mes-dates
+
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  afficher-fichiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Affiche fichiers
+        run: ls
+      - name: Installe composer
+        run: composer install
+      - name: Installe PHPCS
+        run: composer global require "squizlabs/php_codesniffer=*"
+      - name: Verifie PHPCS
+        run: ./vendor/bin/phpcs src/MesDates.php
