@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Afficher les fichiers
+      - name: Affiche fichiers
         run: ls
-      - name: Installation composer
+      - name: Installe composer
         run: composer install
-      - name: Installation PHPCS
+      - name: Installe PHPCS
         run: composer global require "squizlabs/php_codesniffer=*"
-      - name: Verification PHPCS
+      - name: Verifie PHPCS
         run: ./vendor/bin/phpcs src/MesDates.php
